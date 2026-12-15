@@ -25,6 +25,7 @@
     "b": 0.7131999731063843
   },
   "Tags": [
+    "Attachment",
     "Path"
   ],
   "LayoutGroupSortIndex": 0,
@@ -41,7 +42,7 @@
   "GridProjection": false,
   "HideWhenFaceDown": true,
   "Hands": false,
-  "CardID": 3139,
+  "CardID": 2639,
   "SidewaysCard": false,
   "CustomDeck": {
     "26": {

@@ -1,9 +1,9 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 36.50348663330078,
-    "posY": 0.9611008763313293,
-    "posZ": -9.500204086303711,
+    "posX": 36.50526809692383,
+    "posY": 0.9611203670501709,
+    "posZ": -9.500314712524414,
     "rotX": 90.0,
     "rotY": 0.0,
     "rotZ": 0.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Discord Link:\ndiscord.gg/mXN2cUNPXE",

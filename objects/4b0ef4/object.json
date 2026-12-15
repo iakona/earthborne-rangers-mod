@@ -1,11 +1,11 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 24.506982803344727,
-    "posY": 0.9611980319023132,
-    "posZ": 20.3004150390625,
+    "posX": 24.508432388305664,
+    "posY": 0.961170494556427,
+    "posZ": 20.300600051879883,
     "rotX": 90.0,
-    "rotY": 0.0,
+    "rotY": 5.895596233429501e-10,
     "rotZ": 0.0,
     "scaleX": 1.0,
     "scaleY": 1.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Backgrounds",

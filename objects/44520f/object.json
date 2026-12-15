@@ -20,7 +20,7 @@
     "z": 0.0
   },
   "ColorDiffuse": {
-    "r": 0.2560999095439911,
+    "r": 0.2560986876487732,
     "g": 1.0,
     "b": 0.618399977684021
   },
@@ -37,7 +37,6 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
-  "Hands": false,
-  "MaterialIndex": -1,
-  "MeshIndex": -1
+  "HiddenSilhouette": false,
+  "Hands": false
 }

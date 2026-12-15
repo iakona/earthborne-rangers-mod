@@ -37,10 +37,8 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
-  "MaterialIndex": -1,
-  "MeshIndex": -1,
-  "Number": 0,
   "CustomMesh": {
     "MeshURL": "https://steamusercontent-a.akamaihd.net/ugc/1035212377734904088/2F68BC7FA71E051E2BBA46C0D1B06A5972D52E7C/",
     "DiffuseURL": "",

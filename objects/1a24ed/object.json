@@ -1,9 +1,9 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 8.008671760559082,
-    "posY": 0.9609982371330261,
-    "posZ": 22.00121307373047,
+    "posX": 8.01012897491455,
+    "posY": 0.9609610438346863,
+    "posZ": 22.001537322998047,
     "rotX": 90.0,
     "rotY": 0.0,
     "rotZ": 0.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Maladies",

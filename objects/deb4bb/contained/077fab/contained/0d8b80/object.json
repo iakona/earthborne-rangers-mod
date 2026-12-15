@@ -25,7 +25,8 @@
     "b": 0.7131999731063843
   },
   "Tags": [
-    "Path"
+    "Path",
+    "Predator"
   ],
   "LayoutGroupSortIndex": 0,
   "Value": 0,
@@ -41,7 +42,7 @@
   "GridProjection": false,
   "HideWhenFaceDown": true,
   "Hands": false,
-  "CardID": 3132,
+  "CardID": 2632,
   "SidewaysCard": false,
   "CustomDeck": {
     "26": {

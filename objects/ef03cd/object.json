@@ -1,9 +1,9 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": -30.498184204101562,
-    "posY": 0.9613009691238403,
-    "posZ": -10.601404190063477,
+    "posX": -30.497859954833984,
+    "posY": 0.9613204002380371,
+    "posZ": -10.601521492004395,
     "rotX": 90.0,
     "rotY": 0.0,
     "rotZ": 0.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Left Click on Location to Travel using connection\nRight Click on Location and then Terrain to ignore connections",

@@ -1,11 +1,11 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": -0.8496627807617188,
-    "posY": 0.961299479007721,
-    "posZ": 2.150003433227539,
+    "posX": -0.8488960266113281,
+    "posY": 0.9613009691238403,
+    "posZ": 2.150010108947754,
     "rotX": 90.0,
-    "rotY": 0.16660018265247345,
+    "rotY": 0.166603684425354,
     "rotZ": 0.0,
     "scaleX": 1.0,
     "scaleY": 1.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Player Card Recall Zone",

@@ -1,0 +1,57 @@
+{
+  "Name": "Card",
+  "Transform": {
+    "posX": 36.234649658203125,
+    "posY": 2.326202392578125,
+    "posZ": -4.850484848022461,
+    "rotX": -1.6386394463552278e-07,
+    "rotY": 179.97406005859375,
+    "rotZ": -5.3050200676807435e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+  },
+  "Nickname": "",
+  "Description": "",
+  "GMNotes": "",
+  "AltLookAngle": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "ColorDiffuse": {
+    "r": 0.7132352590560913,
+    "g": 0.7132352590560913,
+    "b": 0.7132352590560913
+  },
+  "Tags": [
+    "Mission"
+  ],
+  "LayoutGroupSortIndex": 0,
+  "Value": 0,
+  "Locked": false,
+  "Grid": true,
+  "Snap": true,
+  "IgnoreFoW": false,
+  "MeasureMovement": false,
+  "DragSelectable": true,
+  "Autoraise": true,
+  "Sticky": true,
+  "Tooltip": true,
+  "GridProjection": false,
+  "HideWhenFaceDown": false,
+  "Hands": true,
+  "CardID": 2205,
+  "SidewaysCard": false,
+  "CustomDeck": {
+    "22": {
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/12190349251005458957/3B825DB77D7E332E734A7FBAB24D18A37DAF7772/",
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/16147701012367903419/B40C337FC5A8499A4CB5489C93795F2E18452E95/",
+      "NumWidth": 9,
+      "NumHeight": 3,
+      "BackIsHidden": false,
+      "UniqueBack": true,
+      "Type": 0
+    }
+  }
+}

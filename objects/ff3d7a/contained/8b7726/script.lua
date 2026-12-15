@@ -823,6 +823,8 @@ function setupLocation(location, connection, skipLocationCard)
     Global.setVar("currentLocation", location)
     setLocation()
 
+    Global.setTable("currentLocks", {})
+
     local campaignTracker = Global.getVar("campaignTracker")
     campaignTracker.UI.setAttribute("location", "text", location)
     campaignTracker.UI.setAttribute("terrain", "text", connection)

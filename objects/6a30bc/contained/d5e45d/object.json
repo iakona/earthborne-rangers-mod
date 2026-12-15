@@ -1,12 +1,12 @@
 {
   "Name": "Card",
   "Transform": {
-    "posX": 16.0,
-    "posY": 0.9735999703407288,
+    "posX": -1.5,
+    "posY": 0.9736049175262451,
     "posZ": 16.049999237060547,
-    "rotX": 0.0,
+    "rotX": 1.0573357300813768e-08,
     "rotY": 179.9998016357422,
-    "rotZ": 0.0,
+    "rotZ": -5.813976411417343e-09,
     "scaleX": 1.0,
     "scaleY": 1.0,
     "scaleZ": 1.0
@@ -44,10 +44,10 @@
   "GridProjection": false,
   "HideWhenFaceDown": true,
   "Hands": true,
-  "CardID": 11600,
+  "CardID": 3100,
   "SidewaysCard": false,
   "CustomDeck": {
-    "116": {
+    "31": {
       "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/14171969799158526/4FF1532E921ABBCC88A290CF64830AFC308E832D/",
       "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/1825653570817822821/B97D125EB1517A2F29991B01C1A4D090EEFA58D4/",
       "NumWidth": 7,

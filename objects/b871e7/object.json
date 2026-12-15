@@ -1,11 +1,11 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 41.00968551635742,
-    "posY": 0.9611980319023132,
-    "posZ": 20.3004150390625,
+    "posX": 41.011226654052734,
+    "posY": 0.9611713886260986,
+    "posZ": 20.30058479309082,
     "rotX": 90.0,
-    "rotY": 0.0,
+    "rotY": 5.895596233429501e-10,
     "rotZ": 0.0,
     "scaleX": 1.0,
     "scaleY": 1.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Pre-made\nRangers",

@@ -1,9 +1,9 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 26.506975173950195,
-    "posY": 0.9611997604370117,
-    "posZ": -0.49999892711639404,
+    "posX": 26.508546829223633,
+    "posY": 0.9611993432044983,
+    "posZ": -0.499978631734848,
     "rotX": 90.0,
     "rotY": 0.0,
     "rotZ": 0.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Attachment",

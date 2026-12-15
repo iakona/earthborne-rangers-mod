@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "CustomImage": {
     "ImageURL": "https://steamusercontent-a.akamaihd.net/ugc/1994562656062231242/1315C9B6367DA8F135A38B489C86E58C48D92C6A/",
@@ -139,21 +140,6 @@
       },
       "Tags": [
         "Weather"
-      ]
-    },
-    {
-      "Position": {
-        "x": 1.1485999822616577,
-        "y": 0.10000000149011612,
-        "z": -0.6363000273704529
-      },
-      "Rotation": {
-        "x": -0.0,
-        "y": 0.00039999998989515007,
-        "z": 0.0
-      },
-      "Tags": [
-        "Prey"
       ]
     }
   ]

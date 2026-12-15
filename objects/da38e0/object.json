@@ -1,9 +1,9 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 21.757768630981445,
-    "posY": 1.4997962713241577,
-    "posZ": 28.50152015686035,
+    "posX": 21.75925636291504,
+    "posY": 1.499721884727478,
+    "posZ": 28.501941680908203,
     "rotX": 90.0,
     "rotY": 0.0,
     "rotZ": 0.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "To manually build Ranger Deck, right\nclick on card and select \"Pick XXXX\"",

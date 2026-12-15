@@ -1,7 +1,8 @@
 <Defaults>
     <Text color="White" fontSize="42" resizeTextForBestFit="true" resizeTextMaxSize="42" horizontalOverflow="Overflow" text=""/>
+    <Text class="position" width="320" height="36" horizontalOverflow="Wrap"/>
     <Text class="rewards" alignment="UpperCenter" horizontalOverflow="Overflow" resizeTextForBestFit="false"/>
-    <Text class="mission" alignment="MiddleLeft" width="316" height="57"/>
+    <Text class="mission" alignment="MiddleLeft" width="310" height="32" horizontalOverflow="Wrap"/>
     <Text class="missionDay" fontSize="28" resizeTextForBestFit="false" width="42" height="42"/>
     <Button class="day" onClick="Day" fontSize="42" textColor="White" colors="clear|clear|clear|clear" width="48" height="48"/>
     <ToggleButton textColor="White" colors="clear|clear|clear|clear" selectedBackgroundColor="clear" deselectedBackgroundColor="clear" textAlignment="MiddleCenter"/>
@@ -12,8 +13,8 @@
 
 <Panel position="0 0 -12" rotation="180 180 0" scale="0.14 0.14 1">
     <InputField id="rangers" offsetXY="-755 220" width="340" height="210"/>
-    <Text id="location" offsetXY="-755 10" width="340" height="60"/>
-    <Text id="terrain" offsetXY="-755 -72" width="340" height="60"/>
+    <Text id="location" class="position" offsetXY="-755 10"/>
+    <Text id="terrain" class="position" offsetXY="-755 -72"/>
 
     <Button id="day1" class="day" offsetXY="-876 597"/>
     <InputField id="day1-3" class="day" offsetXY="-876 695"/>

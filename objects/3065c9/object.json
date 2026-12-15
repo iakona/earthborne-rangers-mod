@@ -11,7 +11,7 @@
     "scaleY": 1.0,
     "scaleZ": 1.0
   },
-  "Nickname": "Harm Counters",
+  "Nickname": "Harm Tokens",
   "Description": "",
   "GMNotes": "",
   "AltLookAngle": {
@@ -21,8 +21,8 @@
   },
   "ColorDiffuse": {
     "r": 0.8560000061988831,
-    "g": 0.09999994188547134,
-    "b": 0.09399992972612381
+    "g": 0.09999874979257584,
+    "b": 0.09399872273206711
   },
   "LayoutGroupSortIndex": 0,
   "Value": 0,
@@ -37,7 +37,6 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
-  "Hands": false,
-  "MaterialIndex": -1,
-  "MeshIndex": -1
+  "HiddenSilhouette": false,
+  "Hands": false
 }

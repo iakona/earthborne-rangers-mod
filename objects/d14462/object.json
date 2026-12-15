@@ -1,11 +1,11 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 19.006677627563477,
-    "posY": 0.9611980319023132,
-    "posZ": 20.30051040649414,
+    "posX": 19.00811004638672,
+    "posY": 0.9611709117889404,
+    "posZ": 20.300695419311523,
     "rotX": 90.0,
-    "rotY": 0.0,
+    "rotY": 5.895596233429501e-10,
     "rotZ": 0.0,
     "scaleX": 1.0,
     "scaleY": 1.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Personalities",

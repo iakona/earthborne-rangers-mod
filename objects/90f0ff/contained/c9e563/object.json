@@ -25,7 +25,8 @@
     "b": 0.8500000238418579
   },
   "Tags": [
-    "Counter"
+    "Counter",
+    "Progress"
   ],
   "LayoutGroupSortIndex": 0,
   "Value": 0,

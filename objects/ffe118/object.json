@@ -1,9 +1,9 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 26.50708770751953,
+    "posX": 26.508644104003906,
     "posY": 0.9611999988555908,
-    "posZ": -1.499999761581421,
+    "posZ": -1.499994158744812,
     "rotX": 90.0,
     "rotY": 0.0,
     "rotZ": 0.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Use Attach Tool (F6)\nDrag from Attachment card to card it's attached to\n\nTo Remove, right click on card -> Remove Attachment",

@@ -1,5 +1,6 @@
 weathers = {"A Perfect Day", "Downpour", "Howling Winds", "Electric Fog"}
 dayWeather = { 1, 1, 1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 3, 1, 1, 2, 2, 2, 3, 3, 3, 1, 1}
+completeMissionLength = 12
 
 function onSave()
     local data = {}
@@ -61,12 +62,6 @@ end
 function Day(_, alt_click, id)
     alt_click = math.abs(alt_click) > 1
     local index = tonumber(id:sub(4, -1))
-    local weather
-    if alt_click then
-        weather = dayWeather[index]
-    else
-        weather = dayWeather[index + 1]
-    end
 
     if not alt_click then
         if index == 2 then
@@ -84,13 +79,6 @@ function Day(_, alt_click, id)
         broadcastToAll("Day 30 is finished, the Campaign is now completed", Color.White)
     end
 
-    local newWeather
-    if Global.getVar("hardWeather") then
-        newWeather = weathers[weather + 1]
-    else
-        newWeather = weathers[weather]
-    end
-
     local label
     local newDay
     if alt_click then
@@ -101,17 +89,11 @@ function Day(_, alt_click, id)
         newDay = index + 1
     end
 
+    local newWeather = GetWeather({day = newDay})
+
     self.UI.setAttribute(id, "text", label)
-    Global.setVar("currentWeather", newWeather)
     Global.setVar("currentDay", newDay)
-end
-
-function setDay()
-    local currentDay = Global.getVar("currentDay")
-
-    for index = 1, currentDay - 1 do
-        self.UI.setAttribute("day"..index, "text", "X")
-    end
+    Global.setVar("currentWeather", newWeather)
 end
 
 function Progress(_, isOn, id)
@@ -139,6 +121,27 @@ function Progress(_, isOn, id)
     Global.setTable("missionProgress", missionProgress)
 
     self.UI.setAttribute(id, "text", label)
+end
+
+function GetWeather(params)
+    local weather = dayWeather[params.day]
+
+    local newWeather
+    if Global.getVar("hardWeather") then
+        newWeather = weathers[weather + 1]
+    else
+        newWeather = weathers[weather]
+    end
+
+    return newWeather
+end
+
+function setDay()
+    local currentDay = Global.getVar("currentDay")
+
+    for index = 1, currentDay - 1 do
+        self.UI.setAttribute("day"..index, "text", "X")
+    end
 end
 
 function setProgress()

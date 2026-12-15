@@ -1,9 +1,9 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": -13.9956636428833,
-    "posY": 0.9609982371330261,
-    "posZ": 22.001108169555664,
+    "posX": -13.994918823242188,
+    "posY": 0.9609610438346863,
+    "posZ": 22.001394271850586,
     "rotX": 90.0,
     "rotY": 0.0,
     "rotZ": 0.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Terrain &\nLocation Sets",

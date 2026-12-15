@@ -1,11 +1,11 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 26.50638771057129,
-    "posY": 0.9614003896713257,
-    "posZ": -5.000101089477539,
+    "posX": 26.507883071899414,
+    "posY": 0.961414098739624,
+    "posZ": -5.000172138214111,
     "rotX": 90.0,
-    "rotY": 0.0,
+    "rotY": 5.895596233429501e-10,
     "rotZ": 0.0,
     "scaleX": 1.0,
     "scaleY": 1.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "1. Commit effort:\n-Commit 1 or more energy of a matching aspect\n-Commit approach icons by discarding cards from hand\n-Commit effort from other sources\n\n2. Draw challenge card and apply modifier\n\n3. Resolve test success or failure\n\n4. Resolve challenge effects for active cards\n-Weather cards\n-Location card\n-Mission cards\n-Cards along the way\n-Cards within reach\n-Cards in your player area",

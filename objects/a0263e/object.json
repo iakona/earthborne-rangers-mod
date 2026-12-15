@@ -11,7 +11,7 @@
     "scaleY": 1.0,
     "scaleZ": 1.0
   },
-  "Nickname": "All-Purpose Tokens",
+  "Nickname": "All-Purpose Counters",
   "Description": "",
   "GMNotes": "",
   "AltLookAngle": {
@@ -20,7 +20,7 @@
     "z": 0.0
   },
   "ColorDiffuse": {
-    "r": 0.27699992060661316,
+    "r": 0.27699869871139526,
     "g": 1.0,
     "b": 0.5322999954223633
   },
@@ -37,7 +37,6 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
-  "Hands": false,
-  "MaterialIndex": -1,
-  "MeshIndex": -1
+  "HiddenSilhouette": false,
+  "Hands": false
 }

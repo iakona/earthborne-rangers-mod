@@ -1,11 +1,11 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 26.505884170532227,
-    "posY": 0.9614001512527466,
-    "posZ": -4.0,
+    "posX": 26.507402420043945,
+    "posY": 0.9614114761352539,
+    "posZ": -4.000043869018555,
     "rotX": 90.0,
-    "rotY": 0.0,
+    "rotY": 5.895596233429501e-10,
     "rotZ": 0.0,
     "scaleX": 1.0,
     "scaleY": 1.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Perform a Test",

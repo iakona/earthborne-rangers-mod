@@ -1,9 +1,9 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": 36.503292083740234,
+    "posX": 36.50507736206055,
     "posY": 0.9610999822616577,
-    "posZ": -1.499999761581421,
+    "posZ": -1.499994158744812,
     "rotX": 90.0,
     "rotY": 0.0,
     "rotZ": 0.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Right clicking on various components will\nhave extra functionality including:\n\n-Complete Mission\n-Return to Collection\n-Pay Costs\n-Setup Tokens\n-Export Campaign (Campaign Tracker)\n\nUsing Q/E on energy tokens and counters\nwill subtract/add respectively\n\nChange description of Path card in order\nto change which Path Set it belongs to",

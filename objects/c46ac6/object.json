@@ -1,9 +1,9 @@
 {
   "Name": "3DText",
   "Transform": {
-    "posX": -7.497860431671143,
-    "posY": 1.0600001811981201,
-    "posZ": -2.980100154876709,
+    "posX": -7.497059345245361,
+    "posY": 1.060001254081726,
+    "posZ": -2.980100631713867,
     "rotX": 90.0,
     "rotY": 0.0,
     "rotZ": 0.0,
@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": " ",

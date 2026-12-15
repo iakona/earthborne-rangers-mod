@@ -91,11 +91,11 @@ function setupExpansion(box)
         end
 
         if foundGuide and foundMap and foundTracker then
-            break
+            return true
         end
     end
 
-    box.destruct()
+    return false
 end
 
 function startCampaignHelper(campaign, location)
@@ -104,14 +104,22 @@ function startCampaignHelper(campaign, location)
     local campaignTracker = Global.getVar("campaignTracker")
     campaignTracker.UI.setAttribute("terrain", "text", "Woods")
 
+    local weather = campaignTracker.call("GetWeather", {day = Global.getVar("currentDay")})
+    Global.setVar("currentWeather", weather)
+
     Global.call("StartTheDay")
-    if campaign == 1 then
+    if campaign > 0 then
         broadcastToAll("Don't forget to read campaign guide entry 1!", Color.White)
     end
 end
 
 function startPrologue(_, _, _)
     setupExpansion(getObjectFromGUID("ff3d7a"))
+
+    -- Clear out all expansion boxes once we have picked one and setup
+    for _, obj in pairs(getObjectsWithTag("Expansion")) do
+        obj.destruct()
+    end
 
     Wait.frames(function()
         startCampaignHelper(-1, "Ancestor's Grove")
@@ -161,17 +169,52 @@ function endPrologue(_, _, _)
 end
 
 function startCampaign(box, campaign)
+    if not setupExpansion(box) then
+        return
+    end
     self.clearButtons()
-    setupExpansion(box)
+
+    local importData = nil
+    for _, data in pairs(Notes.getNotebookTabs()) do
+        if data.title == "Campaign" and data.body ~= "" then
+            importData = data.body
+            break
+        end
+    end
+
+    if campaign == 2 then
+        local removedCards = {"Quisi Vos, Rascal", "Ben Amon, Swift Pilot", "Tala the Red, Exile", "Sil Belai, Artist"}
+
+        local pathBox = Global.getVar("pathBox")
+        local trash = Global.getVar("trash")
+        for _, name in pairs(removedCards) do
+            local card = pathBox.call("GrabPath", {path = name, position = pathBox.getPosition() + Vector(0, 0, -7)})
+            trash.putObject(card)
+        end
+
+        if not importData then
+            local unlockedRewards = {
+                ["Biosign Sensor"] = true,
+                ["Gauzeblade"] = true,
+                ["Hy Pimpot's Secret Recipe"] = true,
+                ["Light As a Feather"] = true,
+                ["Nal's Understanding"] = true,
+                ["Reclaimer Mucus"] = true,
+                ["Touch of the Verdessa"] = true
+            }
+            Global.setTable("unlockedRewards", unlockedRewards)
+        end
+    end
+
+    -- Clear out all expansion boxes once we have picked one and setup
+    for _, obj in pairs(getObjectsWithTag("Expansion")) do
+        obj.destruct()
+    end
 
     Wait.frames(function()
-        for _, data in pairs(Notes.getNotebookTabs()) do
-            if data.title == "Campaign" and data.body ~= "" then
-                -- import returns false when data is from different campaign
-                if import(JSON.decode(data.body), campaign) then
-                    return
-                end
-                break
+        if importData then
+            if import(JSON.decode(importData), campaign) then
+                return
             end
         end
 
@@ -179,6 +222,11 @@ function startCampaign(box, campaign)
     end, 2)
 end
 function import(config, campaign)
+    local validImport = campaign == config.campaign or (config.campaign == 1 and campaign == 2)
+    if not validImport then
+        return false
+    end
+
     local hardWeather = Global.getVar("hardWeather")
     local showRewards = Global.getVar("showRewards")
     local useUncommonWisdom = Global.getVar("useUncommonWisdom")
@@ -187,7 +235,8 @@ function import(config, campaign)
     local allPurposeBag = Global.getVar("allPurposeBag")
     local campaignTracker = Global.getVar("campaignTracker")
 
-    Global.setVar("campaign", config.campaign)
+    -- We want to make sure to use the one matching button pressed
+    Global.setVar("campaign", campaign)
     if hardWeather ~= config.hardWeather then
         Global.getVar("weatherBox").call("toggleWeather")
     end
@@ -211,12 +260,15 @@ function import(config, campaign)
     local trash = Global.getVar("trash")
     for _, name in pairs(config.trash) do
         local card = pathBox.call("GrabPath", {path = name, position = pathBox.getPosition() + Vector(0, 0, -7)})
-        trash.putObject(card)
+        if card then
+            trash.putObject(card)
+        end
     end
 
     campaignTracker.UI.setAttribute("rangers", "text", config.tracker.rangers)
     campaignTracker.UI.setAttribute("events1", "text", config.tracker.events1)
     campaignTracker.UI.setAttribute("events2", "text", config.tracker.events2)
+    campaignTracker.UI.setAttribute("events3", "text", config.tracker.events3 or {})
 
     campaignTracker.call("setRewards")
 
@@ -232,11 +284,13 @@ function import(config, campaign)
         end
 
         Global.setVar("currentLocation", config.currentLocation)
+        Global.setVar("currentArea", config.currentArea or "Valley")
         Global.setVar("currentWeather", config.currentWeather)
         Global.setVar("currentDay", config.currentDay)
 
         Global.setTable("missionProgress", config.missionProgress)
         Global.setTable("completedMissions", config.completedMissions)
+        Global.setTable("currentLocks", config.currentLocks or {})
 
         local missionBox = Global.getVar("missionBox")
         for i, mission in pairs(config.tracker.missions) do
@@ -263,7 +317,7 @@ function import(config, campaign)
         -- Wait for campaign tracker to stop moving before adding mark throughs
         Wait.condition(function()
             local textData = getObjectFromGUID("c46ac6").getData()
-            textData.Text.Text = "────────────"
+            textData.Text.Text = string.rep("─", campaignTracker.getVar("completeMissionLength"))
             textData.Text.fontSize = 24
             for i, complete in pairs(config.completedMissions) do
                 if complete then
@@ -276,16 +330,14 @@ function import(config, campaign)
             end
         end, function() return not campaignTracker.isSmoothMoving() end)
 
-        for _, mission in pairs(config.completedMissions) do
-            Global.call("CompleteMission", {missionName = mission, import = true})
-        end
         campaignTracker.UI.setAttribute("location", "text", config.currentLocation)
         campaignTracker.UI.setAttribute("terrain", "text", config.tracker.connection)
         Global.getVar("campaignMap").call("setLocation")
+
+        Global.call("StartTheDay")
     end
 
-    Global.call("StartTheDay")
-
+    -- When importing data from different campaign, we want to make sure to fallback to startCampaignHelper
     return campaign == config.campaign
 end
 
@@ -302,11 +354,13 @@ function addMoments()
         return
     end
 
-    -- TODO: handle arcology moments
+    local currentArea = Global.getVar("currentArea")
+    local momentsSet = currentArea.." Moments Set"
+
     local moments = nil
     local pathBox = Global.getVar("pathBox")
     for _, obj in pairs(pathBox.getObjects()) do
-        if obj.name == "Valley Moments Set" then
+        if obj.name == momentsSet then
             moments = pathBox.takeObject({guid = obj.guid})
             break
         end

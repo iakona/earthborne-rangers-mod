@@ -39,8 +39,8 @@ function GrabMission(params)
                     end
                 elseif obj.type == "Card" then
                     if obj.getName():lower() == lowerSubjectName then
-                        if missionName == "helping hand" then
-                            broadcastToAll(subjectName.." is already in play, don't forget to attach helping hand to it (F6 tool)!", Color.White)
+                        if lowerMissionName == "helping hand" or lowerMissionName == "following a lead" then
+                            broadcastToAll(subjectName.." is already in play, don't forget to attach mission to it (F6 tool)!", Color.White)
                         else
                             subject = obj
                             subject.setPositionSmooth(self.getPosition() + Vector(2.5, 0, -7))
@@ -59,7 +59,7 @@ function GrabMission(params)
             local rotation
             if subject.hasTag("Location") then
                 rotation = Vector(0, 90, 180)
-            elseif lowerMissionName == "helping hand" or lowerMissionName == "rescue" or lowerMissionName == "confront" then
+            elseif lowerMissionName == "helping hand" or lowerMissionName == "following a lead" or lowerMissionName == "rescue" or lowerMissionName == "confront" then
                 rotation = Vector(0, 180, 0)
             else
                 rotation = Vector(0, 180, 180)
@@ -74,8 +74,8 @@ function GrabMission(params)
         end
     end
 
-    -- Helping hand and Confront don't get recorded on campaign tracker
-    if lowerMissionName == "helping hand" or lowerMissionName == "confront" then
+    -- Helping hand, Following a Lead, and Confront don't get recorded on campaign tracker
+    if lowerMissionName == "helping hand" or lowerMissionName == "following a lead" or lowerMissionName == "confront" then
         params.record = false
     end
 
@@ -91,7 +91,7 @@ function GrabMission(params)
                 rotation = Vector(0, 180, 0)
             end
             self.takeObject({guid = obj.guid, position = self.getPosition() + Vector(0, 0, -7), rotation = rotation, callback_function = function(mission)
-                if lowerMissionName == "\"helping hand\"" or lowerMissionName == "\"rescue\"" then
+                if lowerMissionName == "\"helping hand\"" or lowerMissionName == "\"following a lead\"" or lowerMissionName == "\"rescue\"" then
                     if subject then
                         subject.addAttachment(mission)
                     end
