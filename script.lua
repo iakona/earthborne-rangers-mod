@@ -1738,9 +1738,11 @@ function ClearPlayArea(_)
             break
         end
     end
-    for _, mycelialCard in pairs(mycelialCards) do
-        if mycelialCard.getRotation():equals(Vector(0, 180, 0)) and mycelialCard ~= pathDiscard then
-            broadcastToAll("Detecting uncleared and unexhausted Obstacle \""..mycelialCard.getName().."\"", Color.Red)
+    if mycelialObstacle then
+        for _, mycelialCard in pairs(mycelialCards) do
+            if mycelialCard.getRotation():equals(Vector(0, 180, 0)) and mycelialCard ~= pathDiscard then
+                broadcastToAll("Detecting uncleared and unexhausted Obstacle \""..mycelialCard.getName().."\"", Color.Red)
+            end
         end
     end
 
@@ -1806,13 +1808,13 @@ function ClearPlayArea(_)
 
     local floodedChamber = false
     card = getObjectFromGUID("fe4c11")
-    if card and not card.is_face_down and pathCard ~= pathDiscard then
+    if card and not card.is_face_down and card ~= pathDiscard then
         floodedChamber = true
     end
 
     local spindlescuttlerWarren = false
     card = getObjectFromGUID("61fe6c")
-    if card and not card.is_face_down and pathCard ~= pathDiscard then
+    if card and not card.is_face_down and card ~= pathDiscard then
         spindlescuttlerWarren = true
         broadcastToAll("Detecting Spindlescuttler Warren, manual clean up required for Path cards", Color.Red)
     end
@@ -1858,7 +1860,7 @@ function ClearPlayArea(_)
                         end
                     end
                     if floodedChamber and (pathCard.hasTag("Predator") or pathCard.hasTag("Prey")) then
-                        local hits = Physics.cast({
+                        hits = Physics.cast({
                             origin = pathCard.getPosition() + Vector(0, 0.1, 0),
                             direction = Vector(0, 1, 0),
                             type = 3,
