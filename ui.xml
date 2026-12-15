@@ -10,7 +10,7 @@
         <Button onClick="DrawRanger">Draw Ranger Card</Button>
         <Button onClick="SufferFatigue">Suffer Fatigue</Button>
         <Button onClick="SufferInjury">Suffer Injury</Button>
-        <Button onClick="DrawChallenge" >Draw Challenge Card</Button>
+        <Button onClick="DrawChallenge">Draw Challenge Card</Button>
     </HorizontalLayout>
 </Panel>
 

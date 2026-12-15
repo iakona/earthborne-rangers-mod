@@ -1,8 +1,10 @@
 {
   "campaign": 0,
   "completedMissions": [],
+  "currentArea": "Valley",
   "currentDay": 1,
   "currentLocation": "",
+  "currentLocks": [],
   "currentWeather": "A Perfect Day",
   "hardWeather": false,
   "missionProgress": [],

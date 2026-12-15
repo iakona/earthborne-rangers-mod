@@ -1,0 +1,50 @@
+{
+  "Name": "Custom_PDF",
+  "Transform": {
+    "posX": 20.4881,
+    "posY": 3.3114,
+    "posZ": 22.8308,
+    "rotX": 0.0,
+    "rotY": 180.0033,
+    "rotZ": 0.0,
+    "scaleX": 4.3757,
+    "scaleY": 1.0,
+    "scaleZ": 4.3757
+  },
+  "Nickname": "Campaign Guide",
+  "Description": "",
+  "GMNotes": "",
+  "AltLookAngle": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "ColorDiffuse": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0
+  },
+  "Tags": [
+    "Guide"
+  ],
+  "LayoutGroupSortIndex": 0,
+  "Value": 0,
+  "Locked": false,
+  "Grid": true,
+  "Snap": true,
+  "IgnoreFoW": false,
+  "MeasureMovement": false,
+  "DragSelectable": true,
+  "Autoraise": true,
+  "Sticky": true,
+  "Tooltip": true,
+  "GridProjection": false,
+  "HideWhenFaceDown": false,
+  "Hands": false,
+  "CustomPDF": {
+    "PDFUrl": "https://steamusercontent-a.akamaihd.net/ugc/14861705741946357724/A9C63EA78CAB78EB3A47ABB26229EAA92DFD2EAF/",
+    "PDFPassword": "",
+    "PDFPage": 0,
+    "PDFPageOffset": 0
+  }
+}

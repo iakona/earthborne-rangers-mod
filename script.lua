@@ -74,6 +74,7 @@ preyTimer = nil
 
 -- Save State Data
 currentLocation = ""
+currentArea = "Valley"
 currentWeather = "A Perfect Day"
 currentDay = 1
 hardWeather = false
@@ -84,10 +85,12 @@ campaign = 0
 unlockedRewards = {}
 missionProgress = {}
 completedMissions = {}
+currentLocks = {}
 
 function onSave()
     local data = {
         currentLocation = currentLocation,
+        currentArea = currentArea,
         currentWeather = currentWeather,
         currentDay = currentDay,
         hardWeather = hardWeather,
@@ -98,6 +101,7 @@ function onSave()
         unlockedRewards = unlockedRewards,
         missionProgress = missionProgress,
         completedMissions = completedMissions,
+        currentLocks = currentLocks,
     }
     return JSON.encode(data)
 end
@@ -133,6 +137,7 @@ function onLoad(data)
     if data ~= "" then
         local jsonData = JSON.decode(data)
         currentLocation = jsonData.currentLocation
+        currentArea = jsonData.currentArea
         currentWeather = jsonData.currentWeather
         currentDay = jsonData.currentDay
         hardWeather = jsonData.hardWeather
@@ -143,6 +148,7 @@ function onLoad(data)
         unlockedRewards = jsonData.unlockedRewards
         missionProgress = jsonData.missionProgress
         completedMissions = jsonData.completedMissions
+        currentLocks = jsonData.currentLocks
     end
 
     if campaign ~= 0 then
@@ -156,7 +162,8 @@ function onLoad(data)
         Player["White"].changeColor("Red")
     end
 
-    if getObjectFromGUID("cada94") then
+    local card = getObjectFromGUID("cada94")
+    if card and not card.is_face_down then
         preyTimer = Wait.time(countPreyPresence, 2, -1)
     else
         getObjectFromGUID("c46ac6").setValue(" ")
@@ -189,7 +196,7 @@ function onLoad(data)
         end
     end)
     addHotkey("Setup Tokens", function (playerColor, hoveredObject, cursorLocation, key_down_up)
-        if hoveredObject.getVar("tokens") then
+        if hoveredObject.getVar("tokens") or hoveredObject.getVar("tokensBack") then
             setupTokens(nil, nil, hoveredObject)
         end
     end)
@@ -203,14 +210,28 @@ function onObjectSpawn(obj)
     addContextMenuItems(obj)
 
     if obj.guid == "cada94" then
+        addPreySnapPoint()
         preyTimer = Wait.time(countPreyPresence, 2, -1)
         printToAll("Captured Prey should go to left of Challenge Deck area")
     end
 end
 function onObjectDestroy(obj)
     if obj.guid == "cada94" then
+        removePreySnapPoint()
         getObjectFromGUID("c46ac6").setValue(" ")
         Wait.stop(preyTimer)
+    end
+end
+function onObjectRotate(obj, spin, flip)
+    if obj.guid == "cada94" then
+        if flip == 0 then
+            addPreySnapPoint()
+            preyTimer = Wait.time(countPreyPresence, 2, -1)
+        elseif flip == 180 then
+            removePreySnapPoint()
+            getObjectFromGUID("c46ac6").setValue(" ")
+            Wait.stop(preyTimer)
+        end
     end
 end
 function tryObjectRotate(obj, spin, flip, _, old_spin, old_flip)
@@ -255,6 +276,21 @@ function tryObjectRotate(obj, spin, flip, _, old_spin, old_flip)
     return true
 end
 
+function addPreySnapPoint()
+    local snaps = sharedBoard.getSnapPoints()
+    table.insert(snaps, capturedPreyIndex, {
+        position = {1.1486, 0.1, -0.6363},
+        rotation = {0, 0, 0},
+        rotation_snap = true,
+        tags = {"Prey"},
+    })
+    sharedBoard.setSnapPoints(snaps)
+end
+function removePreySnapPoint()
+    local snaps = sharedBoard.getSnapPoints()
+    table.remove(snaps, capturedPreyIndex)
+    sharedBoard.setSnapPoints(snaps)
+end
 function countPreyPresence()
     local snaps = sharedBoard.getSnapPoints()
     local hits = Physics.cast({
@@ -351,7 +387,7 @@ function addContextMenuItems(obj)
                 end
             end
         end
-        if obj.getVar("tokens") then
+        if obj.getVar("tokens") or obj.getVar("tokensBack") then
             -- Unpicked ranger cards shouldn't have button for tokens
             if not obj.hasTag("Ranger") or obj.getDescription() ~= "" then
                 obj.addContextMenuItem("Setup Tokens", setupTokens, false)
@@ -399,7 +435,7 @@ function getMissionIndex(mission)
     if campaignTracker then
         for i = 33, 1, -1 do
             local name = campaignTracker.UI.getAttribute("mission"..i, "text")
-            if name == missionName or name:find(missionName) then
+            if name and (name == missionName or name:find(missionName)) then
                 return i, missionName
             end
         end
@@ -755,7 +791,12 @@ function SetupTokens(params)
     setupTokens(nil, nil, params.card)
 end
 function setupTokens(_, _, obj)
-    local count = obj.getVar("tokens")
+    local count
+    if not obj.is_face_down then
+        count = obj.getVar("tokens")
+    else
+        count = obj.getVar("tokensBack")
+    end
     if not count then
         return
     end
@@ -810,7 +851,7 @@ function returnCard(_, _, obj)
                 subjectName = name:match("%(([%a]+)%)")
                 local data = getObjectFromGUID("c46ac6").getData()
                 data.GUID = "mission"..missionIndex
-                data.Text.Text = "────────────"
+                data.Text.Text = string.rep("─", campaignTracker.getVar("completeMissionLength"))
                 data.Text.fontSize = 24
                 local xOffset, yOffset = campaignTracker.UI.getAttribute("mission"..missionIndex, "offsetXY"):match("([^ ]+) ([^ ]+)")
                 xOffset = tonumber(xOffset) / 7 * 0.14 / 2.04
@@ -849,7 +890,7 @@ function returnCard(_, _, obj)
                 end
             end
         end
-    else -- helping hand missions
+    else -- helping hand/following a lead missions
         missionBox.putObject(obj)
     end
 end
@@ -1408,20 +1449,158 @@ function StartTheDay(_)
     if #getObjectsWithTag("Location") > 0 then
         -- If path deck exists we don't need to call travel
         if not getPathDeck() then
-            campaignMap.call("Travel", {location = currentLocation, connection = campaignTracker.UI.getAttribute("terrain", "text"), skipLocationCard = true})
+            campaignMap.call("Travel", {location = currentLocation, area = currentArea, connection = campaignTracker.UI.getAttribute("terrain", "text"), skipLocationCard = true})
         end
     else
         -- Wait 1 frame in case we are importing campaign
         Wait.frames(function()
-            campaignMap.call("Travel", {location = currentLocation, connection = campaignTracker.UI.getAttribute("terrain", "text"), skipLocationCard = false})
+            campaignMap.call("Travel", {location = currentLocation, area = currentArea, connection = campaignTracker.UI.getAttribute("terrain", "text"), skipLocationCard = false})
         end, 1)
     end
 end
 
+function countWeatherTokens(weather)
+    local hits = Physics.cast({
+        origin = weather.getPosition() + Vector(0, 0.1, 0),
+        direction = Vector(0, 1, 0),
+        type = 3,
+        size = weather.getBounds().size,
+    })
+    local count = 0
+    for _, hit in pairs(hits) do
+        if hit.hit_object.hasTag("Counter") then
+            local quantity = hit.hit_object.getQuantity()
+            if quantity == -1 then
+                quantity = 1
+            end
+            count = count + quantity
+        end
+    end
+
+    return count
+end
+function removeWeatherTokens(weather, count)
+    local hits = Physics.cast({
+        origin = weather.getPosition() + Vector(0, 0.1, 0),
+        direction = Vector(0, 1, 0),
+        type = 3,
+        size = weather.getBounds().size,
+    })
+    local removed = 0
+    for _, hit in pairs(hits) do
+        if hit.hit_object.hasTag("Counter") then
+            local quantity = hit.hit_object.getQuantity()
+            if quantity == -1 then
+                quantity = 1
+            end
+
+            if removed + quantity <= count then
+                hit.hit_object.destruct()
+                removed = removed + quantity
+                if removed >= count then
+                    return
+                end
+            else
+                for _ = 1, count - removed do
+                    hit.hit_object.takeObject().destruct()
+                end
+                return
+            end
+        end
+    end
+end
+function flipWeather(weather)
+    local hits = Physics.cast({
+        origin = weather.getPosition() + Vector(0, 0.1, 0),
+        direction = Vector(0, 1, 0),
+        type = 3,
+        size = weather.getBounds().size,
+    })
+    for _, hit in pairs(hits) do
+        if hit.hit_object.hasTag("Counter") then
+            hit.hit_object.destruct()
+        end
+    end
+
+    broadcastToAll("Flipping weather card because the threshold has been met", Color.White)
+    weather.flip()
+    Wait.condition(function() setupTokens(nil, nil, weather) end, function() return not weather.isSmoothMoving() end)
+end
 function Refresh(_)
     for _, obj in pairs(getObjectsWithTag("Energy")) do
         if not obj.getLock() then
             obj.destruct()
+        end
+    end
+
+    for _, weatherCard in pairs(getObjectsWithTag("Weather")) do
+        local count
+        local goal
+        if not weatherCard.is_face_down then
+            count = weatherCard.getVar("refresh")
+            goal = weatherCard.getVar("refreshGoal")
+        else
+            count = weatherCard.getVar("refreshBack")
+            goal = weatherCard.getVar("refreshGoalBack")
+        end
+        if count then
+            if weatherCard.getVar("refreshGoalPerRanger") then
+                goal = goal * getRangersCount()
+            end
+
+            local plural
+            if count > 1 or count < -1 then
+                plural = "s"
+            else
+                plural = ""
+            end
+            if count > 0 then
+                broadcastToAll("Adding "..count.." token"..plural.." to weather card", Color.White)
+                for i = 1, count do
+                    allPurposeBag.takeObject({position = weatherCard.getPosition() + Vector(0, 0.5 * i, 0.35), rotation = Vector(0, 180, 0)})
+                end
+            elseif count < 0 then
+                broadcastToAll("Removing  "..(-count).." token"..plural.." from weather card", Color.White)
+                removeWeatherTokens(weatherCard, -count)
+            end
+
+            -- If we aren't changing token count (Thunderhead), don't wait any time
+            local seconds
+            if count == 0 then
+                seconds = 0
+            else
+                seconds = 1
+            end
+            Wait.time(function()
+                local tokens = countWeatherTokens(weatherCard)
+
+                if count >= 0 then
+                    if tokens >= goal then
+                        flipWeather(weatherCard)
+                    else
+                        return
+                    end
+                else
+                    if tokens <= goal then
+                        flipWeather(weatherCard)
+                    else
+                        return
+                    end
+                end
+
+                if weatherCard.getName() == "Downpour" and weatherCard.is_face_down then
+                    for color, _ in pairs(playerBoards) do
+                        local role = getRole(color)
+                        if role then
+                            role.setRotationSmooth(Vector(0, 270, 0), false, true)
+                        end
+                    end
+                    -- TODO: automate moving prey to along the way
+                    broadcastToAll(weatherCard.getName()..": Move all prey to along the way. Then, each ranger exhausts their role", Color.Yellow)
+                elseif weatherCard.getName() == "Howling Winds" and not weatherCard.is_face_down then
+                    broadcastToAll(weatherCard.getName()..": the lead ranger draw 1 additional path card next round", Color.Yellow)
+                end
+            end, seconds)
         end
     end
 
@@ -1476,7 +1655,7 @@ function Refresh(_)
     end
 
     for _, pathCard in pairs(getObjectsWithTag("Path")) do
-        if not pathCard.is_face_down then
+        if not pathCard.is_face_down and not pathCard.getVar("skipRefresh") then
             pathCard.setRotationSmooth(Vector(0, 180, 0), false, true)
         end
     end
@@ -1550,7 +1729,29 @@ function ClearPlayArea(_)
         end
     end
 
+    -- Mycelial cards in play gain keywords from each other
+    local mycelialCards = getObjectsWithTag("Mycelial")
+    local mycelialObstacle = false
+    for _, mycelialCard in pairs(mycelialCards) do
+        if mycelialCard ~= pathDiscard and mycelialCard.hasTag("Obstacle") then
+            mycelialObstacle = true
+            break
+        end
+    end
+    for _, mycelialCard in pairs(mycelialCards) do
+        if mycelialCard.getRotation():equals(Vector(0, 180, 0)) and mycelialCard ~= pathDiscard then
+            broadcastToAll("Detecting uncleared and unexhausted Obstacle \""..mycelialCard.getName().."\"", Color.Red)
+        end
+    end
+
     for _, locationCard in pairs(getObjectsWithTag("Location")) do
+        if #locationCard.getAttachments() > 0 then
+            for _, attachment in pairs(locationCard.removeAttachments()) do
+                if attachment.hasTag("Lock") then
+                    currentLocks[attachment.getName()] = true
+                end
+            end
+        end
         locationCard.setLock(false)
         locationCard.setRotation(Vector(0, 180, 0))
         locationBox.putObject(locationCard)
@@ -1587,7 +1788,8 @@ function ClearPlayArea(_)
 
     -- Only exclude this area if the Lure mission exists
     local capturedPrey = nil
-    if getObjectFromGUID("cada94") then
+    local card = getObjectFromGUID("cada94")
+    if card and not card.is_face_down then
         hits = Physics.cast({
             origin = sharedBoard.positionToWorld(snaps[capturedPreyIndex].position) + Vector(0, -0.01, 0),
             direction = Vector(0, 1, 0),
@@ -1600,6 +1802,19 @@ function ClearPlayArea(_)
                 break
             end
         end
+    end
+
+    local floodedChamber = false
+    card = getObjectFromGUID("fe4c11")
+    if card and not card.is_face_down and pathCard ~= pathDiscard then
+        floodedChamber = true
+    end
+
+    local spindlescuttlerWarren = false
+    card = getObjectFromGUID("61fe6c")
+    if card and not card.is_face_down and pathCard ~= pathDiscard then
+        spindlescuttlerWarren = true
+        broadcastToAll("Detecting Spindlescuttler Warren, manual clean up required for Path cards", Color.Red)
     end
 
     local pathSets = {}
@@ -1620,16 +1835,54 @@ function ClearPlayArea(_)
                     count = count + 1
                 end
             elseif pathCard.type == "Card" then
-                if not pathCard.is_face_down or (pathDiscard and pathCard.guid == pathDiscard.guid) then
+                if not pathCard.is_face_down or pathCard == pathDiscard then
                     attachments = pathCard.getAttachments()
                     local persistent = pathCard.hasTag("Persistent")
                     if #attachments > 0 then
                         for _, attachment in pairs(attachments) do
-                            if hasTag(attachment, "Persistent") then
+                            if hasTag(attachment, "Persistent") or attachment.nickname == "Trail of Ooze" then
                                 persistent = true
                                 break
                             end
                         end
+                    end
+                    if pathCard.getName() == "Snapping Maw" then
+                        card = getObjectFromGUID("b4aa75")
+                        if card and not card.is_face_down and pathCard ~= pathDiscard then
+                            persistent = true
+                        else
+                            card = getObjectFromGUID("b5dec2")
+                            if card and not card.is_face_down and pathCard ~= pathDiscard then
+                                persistent = true
+                            end
+                        end
+                    end
+                    if floodedChamber and (pathCard.hasTag("Predator") or pathCard.hasTag("Prey")) then
+                        local hits = Physics.cast({
+                            origin = pathCard.getPosition() + Vector(0, 0.1, 0),
+                            direction = Vector(0, 1, 0),
+                            type = 3,
+                            size = pathCard.getBounds().size,
+                        })
+                        local hasProgress = false
+                        for _, hit in pairs(hits) do
+                            if hit.hit_object.hasTag("Progress") then
+                                hasProgress = true
+                                break
+                            end
+                        end
+                        if not hasProgress then
+                            persistent = true
+                        end
+                    end
+                    if spindlescuttlerWarren then
+                        -- TODO: automate support for detecting if the being should gain persistent
+                        persistent = true
+                    end
+
+                    -- The card in discard shouldn't persist
+                    if pathCard == pathDiscard then
+                        persistent = false
                     end
 
                     if not persistent then
@@ -1693,6 +1946,8 @@ function ClearPlayArea(_)
 end
 
 function EndTheDay(_)
+    currentLocks = {}
+
     for _, obj in pairs(getObjectsWithTag("Energy")) do
         obj.destruct()
     end
@@ -1701,14 +1956,18 @@ function EndTheDay(_)
         obj.destruct()
     end
 
-    -- Helping Hand missions don't persist from day to day
-    local helpingHand = getObjectFromGUID("ebcf7e")
-    if helpingHand then
-        missionBox.putObject(helpingHand)
+    -- Helping Hand & Following a Lead missions don't persist from day to day
+    local mission = getObjectFromGUID("ebcf7e")
+    if mission then
+        missionBox.putObject(mission)
     end
-    helpingHand = getObjectFromGUID("f67a50")
-    if helpingHand then
-        missionBox.putObject(helpingHand)
+    mission = getObjectFromGUID("f67a50")
+    if mission then
+        missionBox.putObject(mission)
+    end
+    mission = getObjectFromGUID("a1ee19")
+    if mission then
+        missionBox.putObject(mission)
     end
 
     for _, weatherCard in pairs(getObjectsWithTag("Weather")) do
@@ -1792,6 +2051,12 @@ function EndTheDay(_)
         end, 10)
     end
 
+    for _, locationCard in pairs(getObjectsWithTag("Location")) do
+        if #locationCard.getAttachments() > 0 then
+            locationCard.removeAttachments()
+        end
+    end
+
     -- Clean up remaining path cards
     local pathSets = {}
     for _, pathCard in pairs(getObjectsWithTag("Path")) do
@@ -1851,6 +2116,7 @@ function exportCampaign(_, _, _)
 
         -- Exporting script state values
         data.currentLocation = currentLocation
+        data.currentArea = currentArea
         data.currentWeather = currentWeather
         data.currentDay = currentDay
         data.hardWeather = hardWeather
@@ -1861,6 +2127,7 @@ function exportCampaign(_, _, _)
         data.unlockedRewards = unlockedRewards
         data.missionProgress = missionProgress
         data.completedMissions = completedMissions
+        data.currentLocks = currentLocks
 
         for color,_ in pairs(playerBoards) do
             local player = {}
@@ -1937,6 +2204,7 @@ function exportCampaign(_, _, _)
         data.tracker.rangers = campaignTracker.UI.getAttribute("rangers", "text")
         data.tracker.events1 = campaignTracker.UI.getAttribute("events1", "text")
         data.tracker.events2 = campaignTracker.UI.getAttribute("events2", "text")
+        data.tracker.events3 = campaignTracker.UI.getAttribute("events3", "text")
         data.tracker.connection = campaignTracker.UI.getAttribute("terrain", "text")
         for i = 1, 33 do
             local name = campaignTracker.UI.getAttribute("mission"..i, "text")

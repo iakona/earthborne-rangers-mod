@@ -1,0 +1,65 @@
+{
+  "Name": "Deck",
+  "Transform": {
+    "posX": -13.4738,
+    "posY": 2.3624,
+    "posZ": 9.693,
+    "rotX": 0.0,
+    "rotY": 179.9819,
+    "rotZ": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+  },
+  "Nickname": "Arborteum of Memory Set",
+  "Description": "",
+  "GMNotes": "",
+  "AltLookAngle": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "ColorDiffuse": {
+    "r": 0.7132,
+    "g": 0.7132,
+    "b": 0.7132
+  },
+  "Tags": [
+    "Entry",
+    "Path"
+  ],
+  "LayoutGroupSortIndex": 0,
+  "Value": 0,
+  "Locked": false,
+  "Grid": false,
+  "Snap": true,
+  "IgnoreFoW": false,
+  "MeasureMovement": false,
+  "DragSelectable": true,
+  "Autoraise": true,
+  "Sticky": true,
+  "Tooltip": true,
+  "GridProjection": false,
+  "HideWhenFaceDown": true,
+  "Hands": false,
+  "SidewaysCard": false,
+  "DeckIDs": [
+    1908,
+    1909,
+    1907,
+    1906,
+    1905,
+    1904
+  ],
+  "CustomDeck": {
+    "19": {
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/12667144375490927919/71AA6D94CA378BE8470EE56EC00F1BD985AFC32A/",
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/14171969799074052/780A3D85AC2356930B95B87A12824F954C477092/",
+      "NumWidth": 8,
+      "NumHeight": 7,
+      "BackIsHidden": true,
+      "UniqueBack": false,
+      "Type": 0
+    }
+  }
+}

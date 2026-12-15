@@ -1,0 +1,71 @@
+{
+  "Name": "Deck",
+  "Transform": {
+    "posX": -14.2797,
+    "posY": 2.3913,
+    "posZ": 7.3011,
+    "rotX": 0.0,
+    "rotY": 180.0055,
+    "rotZ": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+  },
+  "Nickname": "Arcology Set",
+  "Description": "",
+  "GMNotes": "",
+  "AltLookAngle": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "ColorDiffuse": {
+    "r": 0.7132,
+    "g": 0.7132,
+    "b": 0.7132
+  },
+  "Tags": [
+    "Entry",
+    "Path"
+  ],
+  "LayoutGroupSortIndex": 0,
+  "Value": 0,
+  "Locked": false,
+  "Grid": false,
+  "Snap": true,
+  "IgnoreFoW": false,
+  "MeasureMovement": false,
+  "DragSelectable": true,
+  "Autoraise": true,
+  "Sticky": true,
+  "Tooltip": true,
+  "GridProjection": false,
+  "HideWhenFaceDown": true,
+  "Hands": false,
+  "SidewaysCard": false,
+  "DeckIDs": [
+    1927,
+    1926,
+    1925,
+    1924,
+    1923,
+    1922,
+    1921,
+    1920,
+    1919,
+    1918,
+    1917,
+    1916
+  ],
+  "CustomDeck": {
+    "19": {
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/12667144375490927919/71AA6D94CA378BE8470EE56EC00F1BD985AFC32A/",
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/14171969799074052/780A3D85AC2356930B95B87A12824F954C477092/",
+      "NumWidth": 8,
+      "NumHeight": 7,
+      "BackIsHidden": true,
+      "UniqueBack": false,
+      "Type": 0
+    }
+  }
+}

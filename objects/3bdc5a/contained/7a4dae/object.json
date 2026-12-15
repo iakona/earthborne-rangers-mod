@@ -11,7 +11,7 @@
     "scaleY": 1.0,
     "scaleZ": 0.25
   },
-  "Nickname": "Progress Counter",
+  "Nickname": "Progress Token",
   "Description": "You can use Q/E keys to -/+ the amount in the stack",
   "GMNotes": "",
   "AltLookAngle": {
@@ -26,7 +26,8 @@
   },
   "Tags": [
     "Counter",
-    "Label"
+    "Label",
+    "Progress"
   ],
   "LayoutGroupSortIndex": 0,
   "Value": 0,

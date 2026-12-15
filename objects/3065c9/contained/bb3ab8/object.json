@@ -11,7 +11,7 @@
     "scaleY": 1.0,
     "scaleZ": 0.25
   },
-  "Nickname": "Harm Counter",
+  "Nickname": "Harm Token",
   "Description": "You can use Q/E keys to -/+ the amount in the stack",
   "GMNotes": "",
   "AltLookAngle": {

@@ -11,8 +11,8 @@
     "scaleY": 1.0,
     "scaleZ": 1.0
   },
-  "Nickname": "All-Purpose Token",
-  "Description": "",
+  "Nickname": "All-Purpose Counter",
+  "Description": "Use in place of All-Purpose Tokens",
   "GMNotes": "",
   "AltLookAngle": {
     "x": 0.0,
