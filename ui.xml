@@ -4,22 +4,22 @@
     <TableLayout autoCalculateHeight="true"/>
 </Defaults>
 
-<Panel id="playerButtons" visibility="Invisible" allowDragging="true" returnToOriginalPositionWhenReleased="false" width="270" height="50" rectAlignment="LowerRight" offsetXY="-60 5">
+<Panel id="playerButtons" visibility="Invisible" allowDragging="true" returnToOriginalPositionWhenReleased="false" width="270" height="50" rectAlignment="LowerRight" offsetXY="-78 13">
     <HorizontalLayout spacing="5">
-        <Button onClick="DrawPath">Draw Path Card</Button>
-        <Button onClick="DrawRanger">Draw Ranger Card</Button>
-        <Button onClick="SufferFatigue">Suffer Fatigue</Button>
-        <Button onClick="SufferInjury">Suffer Injury</Button>
-        <Button onClick="DrawChallenge">Draw Challenge Card</Button>
+        <Button onClick="DrawPath">Draw\nPath\nCard</Button>
+        <Button onClick="DrawRanger">Draw\nRanger\nCard</Button>
+        <Button onClick="SufferFatigue">Suffer\nFatigue</Button>
+        <Button onClick="SufferInjury">Suffer\nInjury</Button>
+        <Button onClick="DrawChallenge">Draw\nChallenge\nCard</Button>
     </HorizontalLayout>
 </Panel>
 
-<Panel id="partyButtons" visibility="Invisible" allowDragging="true" returnToOriginalPositionWhenReleased="false" width="203" height="50" rectAlignment="UpperRight" offsetXY="-380 0">
+<Panel id="partyButtons" visibility="Invisible" allowDragging="true" returnToOriginalPositionWhenReleased="false" width="203" height="50" rectAlignment="UpperRight" offsetXY="-345 -20">
     <HorizontalLayout spacing="1">
-        <Button onClick="StartTheDay" text="Start&#xA;the&#xA;Day"/>
+        <Button onClick="StartTheDay">Start\nthe\nDay</Button>
         <Button onClick="Refresh">Refresh</Button>
-        <Button onClick="ClearPlayArea" text="Clear&#xA;Play&#xA;Area"/>
-        <Button onClick="EndTheDay" text="End&#xA;the&#xA;Day"/>
+        <Button onClick="ClearPlayArea">Clear\nPlay\nArea</Button>
+        <Button onClick="EndTheDay">End\nthe\nDay</Button>
     </HorizontalLayout>
 </Panel>
 
