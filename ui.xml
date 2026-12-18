@@ -1,7 +1,7 @@
 <Defaults>
     <Button colors="#397f6d|#2b715f|#1d6551|#1d655180" fontSize="11" textColor="White"/>
     <Text color="White"/>
-    <TableLayout autoCalculateHeight="true"/>
+    <Row preferredHeight="40"/>
 </Defaults>
 
 <Panel id="playerButtons" visibility="Invisible" allowDragging="true" returnToOriginalPositionWhenReleased="false" width="270" height="50" rectAlignment="LowerRight" offsetXY="-78 13">
@@ -23,7 +23,7 @@
     </HorizontalLayout>
 </Panel>
 
-<Panel id="challenge" visibility="Invisible" allowDragging="true" returnToOriginalPositionWhenReleased="false" width="80" height="120" rectAlignment="LowerRight" offsetXY="0 160">
+<Panel id="challenge" visibility="Invisible" allowDragging="true" returnToOriginalPositionWhenReleased="false" width="80" height="120" rectAlignment="LowerRight" offsetXY="0 280">
     <TableLayout>
         <Row>
             <Cell dontUseTableCellBackground="true" color="#459f48"><Text id="awareness" fontStyle="Bold" tooltip="Awareness" tooltipPosition="Above"/></Cell>
