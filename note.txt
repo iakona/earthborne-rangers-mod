@@ -8,14 +8,6 @@
 
 
 
-
-
-
-
-
-
-
-
 Spawn Objects:
 Num 1 - Harm
 Num 2 - Progress
