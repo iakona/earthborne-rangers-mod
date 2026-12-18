@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Left Click on Location to Travel using connection\nRight Click on Location and then Terrain to ignore connections",

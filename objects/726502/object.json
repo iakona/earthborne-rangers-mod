@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Discord Link:\ndiscord.gg/mXN2cUNPXE",

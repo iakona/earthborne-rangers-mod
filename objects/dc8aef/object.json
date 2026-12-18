@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Right clicking on various components will\nhave extra functionality including:\n\n-Complete Mission\n-Return to Collection\n-Pay Costs\n-Setup Tokens\n-Export Campaign (Campaign Tracker)\n\nUsing Q/E on energy tokens and counters\nwill subtract/add respectively\n\nChange description of Path card in order\nto change which Path Set it belongs to",

@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "Text": {
     "Text": "Use Attach Tool (F6)\nDrag from Attachment card to card it's attached to\n\nTo Remove, right click on card -> Remove Attachment",

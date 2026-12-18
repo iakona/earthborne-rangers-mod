@@ -37,6 +37,7 @@
   "Tooltip": true,
   "GridProjection": false,
   "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
   "Hands": false,
   "CustomPDF": {
     "PDFUrl": "https://steamusercontent-a.akamaihd.net/ugc/14171969799000462/F295909D927342FD3437913658EC54E418E08835/",
