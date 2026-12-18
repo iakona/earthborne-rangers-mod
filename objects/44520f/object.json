@@ -38,5 +38,9 @@
   "GridProjection": false,
   "HideWhenFaceDown": false,
   "HiddenSilhouette": false,
-  "Hands": false
+  "Hands": false,
+  "LuaProject": {
+    "Format": "Default",
+    "Hash": "e9708b5ea3d1d4fa10efd819d2cff1fe"
+  }
 }

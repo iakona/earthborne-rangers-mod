@@ -126,6 +126,11 @@ function startPrologue(_, _, _)
 
         self.editButton({index = 0, click_function = "grabCalypsa", label = "Grab Calypsa", width = 700})
         self.editButton({index = 1, click_function = "endPrologue", label = "End Prologue", width = 700, tooltip = "End Prologue and start Lure of the Valley campaign"})
+        for _,button in pairs(self.getButtons()) do
+            if button.index > 1 then
+                self.removeButton(button.index)
+            end
+        end
     end, 2)
 end
 function grabCalypsa(_, color, _)

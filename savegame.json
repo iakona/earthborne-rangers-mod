@@ -1,8 +1,8 @@
 {
   "GameAuthor": "iakona",
   "SaveName": "Earthborne Rangers [By iakona]",
-  "EpochTime": 1797307625,
-  "Date": "12/14/2026 10:07:05 PM",
+  "EpochTime": 1797613244,
+  "Date": "12/18/2026 11:00:44 AM",
   "VersionNumber": "v20.0.6",
   "GameMode": "Earthborne Rangers [By iakona]",
   "GameType": "Game",
@@ -327,6 +327,10 @@
     "TurnColor": ""
   },
   "DecalPallet": [],
+  "LuaProject": {
+    "Format": "Default",
+    "Hash": "26401a14ece1206c7755ec11d26613f4"
+  },
   "VectorLines": [
     {
       "OwnerSteamID": 0,

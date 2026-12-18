@@ -41,5 +41,9 @@
   "GridProjection": false,
   "Hands": true,
   "CardID": 116,
-  "SidewaysCard": false
+  "SidewaysCard": false,
+  "LuaProject": {
+    "Format": "Default",
+    "Hash": "448c3317c787ee36a9789c5b95182586"
+  }
 }
