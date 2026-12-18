@@ -52,6 +52,10 @@
   "Bag": {
     "Order": 0
   },
+  "LuaProject": {
+    "Format": "Default",
+    "Hash": "419d16ca5555d70955e70e3e93c758ef"
+  },
   "PhysicsMaterial": {
     "StaticFriction": 0.6,
     "DynamicFriction": 0.6,
