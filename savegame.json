@@ -1,9 +1,9 @@
 {
   "GameAuthor": "iakona",
   "SaveName": "Earthborne Rangers [By iakona]",
-  "EpochTime": 1797613244,
-  "Date": "12/18/2026 11:00:44 AM",
-  "VersionNumber": "v20.0.6",
+  "EpochTime": 1797831932,
+  "Date": "12/20/2026 11:45:32 PM",
+  "VersionNumber": "v20.0.7",
   "GameMode": "Earthborne Rangers [By iakona]",
   "GameType": "Game",
   "GameComplexity": "Medium Complexity",
@@ -329,7 +329,7 @@
   "DecalPallet": [],
   "LuaProject": {
     "Format": "Default",
-    "Hash": "26401a14ece1206c7755ec11d26613f4"
+    "Hash": "09965df7cff91dbc098f5415b9d1dd8d"
   },
   "VectorLines": [
     {
